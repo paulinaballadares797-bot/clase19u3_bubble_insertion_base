@@ -16,19 +16,19 @@ public class InsertionSort {
             int j = i - 1;
 
             while (j >= 0) {
-                comparaciones++;
-                if (copia[j] > clave) {
-                    copia[j + 1] = copia[j];
-                    desplazamientos++;
-                    j--;
-                } else {
-                    break;
-                }
+            comparaciones++;
+            if (copia[j] > clave) {
+                copia[j + 1] = copia[j];
+                desplazamientos++;
+                j--;
+            } else {
+                break;
             }
-
-            copia[j + 1] = clave;
         }
 
-        return new MetricasOrdenamiento(copia, comparaciones, desplazamientos);
+        copia[j + 1] = clave;
     }
+
+    return new MetricasOrdenamiento(copia, comparaciones, desplazamientos);
+}
 }
