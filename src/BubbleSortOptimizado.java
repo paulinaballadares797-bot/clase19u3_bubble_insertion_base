@@ -3,10 +3,34 @@ import java.util.Arrays;
 public class BubbleSortOptimizado {
 
     // TODO 1: Implementar Bubble Sort optimizado sobre una copia de "original".
-    // Usa bandera boolean huboIntercambio para detener el ciclo externo si no hubo intercambios.
+    // Usa bandera boolean huboIntercambio para detener el ciclo externo si no hubo
+    // intercambios.
     // Cuenta comparaciones e intercambios y retorna MetricasOrdenamiento.
     public MetricasOrdenamiento ordenar(int[] original) {
         int[] copia = Arrays.copyOf(original, original.length);
-        return new MetricasOrdenamiento(copia, 0, 0);
+        int comparaciones = 0;
+        int intercambios = 0;
+        int n = copia.length;
+
+        for (int pasada = 0; pasada < n - 1; pasada++) {
+            boolean huboIntercambio = false;
+
+            for (int j = 0; j < n - 1 - pasada; j++) {
+                comparaciones++;
+                if (copia[j] > copia[j + 1]) {
+                    int temp = copia[j];
+                    copia[j] = copia[j + 1];
+                    copia[j + 1] = temp;
+                    intercambios++;
+                    huboIntercambio = true;
+                }
+            }
+
+            if (!huboIntercambio) {
+                break;
+            }
+        }
+
+        return new MetricasOrdenamiento(copia, comparaciones, intercambios);
     }
 }
